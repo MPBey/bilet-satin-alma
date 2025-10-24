@@ -1,0 +1,501 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Main Content */
+main {
+    padding: 40px 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #764ba2;
+}
+
+/* Trip Info */
+.trip-info {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.info-arrow {
+    text-align: center;
+    font-size: 24px;
+    color: #667eea;
+}
+
+/* Main Layout */
+.content-wrapper {
+    display: grid;
+    gap: 30px;
+}
+
+/* Bus Scheme Section */
+.bus-section {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.bus-section h2 {
+    font-size: 22px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-seat {
+    width: 30px;
+    height: 30px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.legend-seat.available {
+    background-color: #fff;
+    border-color: #667eea;
+}
+
+.legend-seat.selected {
+    background-color: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+.legend-seat.booked {
+    background-color: #ccc;
+    border-color: #999;
+}
+
+.legend-text {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Bus Front */
+.bus-front {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #667eea;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+}
+
+/* Seats Grid */
+input[type="checkbox"] {
+    display: none;
+}
+
+.seats-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.seat-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.row-number {
+    width: 30px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+}
+
+.seats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 20px;
+}
+
+.seats-grid.left {
+    margin-right: 30px;
+}
+
+.seats-grid.right {
+    margin-left: 30px;
+}
+
+.aisle {
+    width: 20px;
+}
+
+.seat {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #667eea;
+    background-color: white;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: #667eea;
+    transition: all 0.3s;
+}
+
+.seat:hover:not(.booked) {
+    background-color: #f0f3ff;
+    transform: scale(1.1);
+}
+
+.seat.booked {
+    background-color: #d0d0d0;
+    border-color: #999;
+    cursor: not-allowed;
+    color: #999;
+}
+
+.seat.booked:hover {
+    transform: none;
+    background-color: #d0d0d0;
+}
+
+input[type="checkbox"]:checked + label {
+    background-color: #667eea;
+    color: white;
+    border-color: #667eea;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+input[type="checkbox"]:checked + label:hover {
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+    transform: scale(1.1);
+}
+
+input[type="checkbox"]:disabled + label {
+    pointer-events: none;
+}
+
+/* Sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Selected Seats Summary */
+.summary-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.summary-box h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+.selected-seats-list {
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+
+.selected-seat-item {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.seat-label {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.seat-remove {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s;
+}
+
+.seat-remove:hover {
+    background: #ff5252;
+}
+
+.no-seats {
+    text-align: center;
+    color: #999;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+.divider {
+    height: 1px;
+    background: #f0f0f0;
+    margin: 15px 0;
+}
+
+/* Price Summary */
+.price-info {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.price-row.total {
+    font-size: 18px;
+    font-weight: 700;
+    color: #667eea;
+    border-top: 2px solid #e0e0e0;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.price-label {
+    color: #666;
+}
+
+.price-value {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Passenger Info */
+.passenger-info {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.passenger-info h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.btn {
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+.btn-secondary:hover {
+    background: #f5f5f5;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .seats-grid {
+        gap: 10px;
+    }
+
+    .seat {
+        width: 40px;
+        height: 40px;
+    }
+
+    .seat-row {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bus-section {
+        padding: 20px;
+    }
+
+    .seats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .seat {
+        width: 35px;
+        height: 35px;
+        font-size: 10px;
+    }
+
+    .legend {
+        gap: 15px;
+        font-size: 12px;
+    }
+
+    .trip-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
